@@ -1,0 +1,32 @@
+name: DevOpsPad Environment Validator CI
+
+on:
+  push:
+    branches:
+      - deployable
+      - "feature/**"
+  pull_request:
+    branches:
+      - deployable
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Show Python version
+        run: python --version
+
+      - name: Run syntax check
+        run: python -m py_compile main.py
+
+      - name: Run CI validation
+        run: python main.py --ci
